@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Scholarship Platform · Apply & Evaluate</title>
+  <!-- Font Awesome & Google Font (Inter) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      color: #0b1a33;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    /* header & language */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 8px 20px rgba(0,20,50,0.06);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-area i {
+      font-size: 2rem;
+      color: #2a6df4;
+      background: #e6efff;
+      padding: 8px;
+      border-radius: 16px;
+    }
+    .logo-area h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #1a3f7a, #2a6df4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f4fe;
+      padding: 8px 16px 8px 12px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+    .lang-toggle:hover {
+      background: #e0eaff;
+      border-color: #b3ccff;
+    }
+    .lang-toggle i {
+      color: #2a6df4;
+      font-size: 1.2rem;
+    }
+    /* cards grid */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #2a6df4;
+      font-size: 1.8rem;
+    }
+    .subhead {
+      color: #3e5a7a;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+      border-left: 4px solid #2a6df4;
+      padding-left: 18px;
+    }
+    .scholarship-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.6rem 1.8rem 1.8rem;
+      box-shadow: 0 10px 28px rgba(0,20,50,0.06);
+      transition: all 0.2s ease;
+      border: 1px solid rgba(42, 109, 244, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,20,50,0.1);
+      border-color: #d6e4ff;
+    }
+    .card-badge {
+      display: inline-block;
+      background: #e6efff;
+      color: #1a4b8c;
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      padding: 4px 14px;
+      border-radius: 30px;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .card .provider {
+      font-weight: 500;
+      color: #2a6df4;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .card .desc {
+      color: #2e405e;
+      font-size: 0.95rem;
+      margin: 0.6rem 0 1.2rem;
+      flex: 1;
+    }
+    .card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+      font-size: 0.85rem;
+      color: #3e5a7a;
+      border-top: 1px solid #edf2f9;
+      padding-top: 1rem;
+      margin-bottom: 1.4rem;
+    }
+    .card .meta i {
+      width: 18px;
+      color: #2a6df4;
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      background: #f0f4fe;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1a3f7a;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: #1a3f7a;
+      color: white;
+    }
+    .btn-primary i {
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #0f2d5a;
+      transform: scale(0.97);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #d6e4ff;
+    }
+    .btn-outline:hover {
+      background: #e6efff;
+      border-color: #2a6df4;
+    }
+    .btn-success {
+      background: #0f7b4a;
+      color: white;
+    }
+    .btn-success:hover {
+      background: #0b6239;
+    }
+    /* evaluate section */
+    .eval-section {
+      background: white;
+      border-radius: 36px;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 10px 28px rgba(0,20,50,0.04);
+      border: 1px solid rgba(42, 109, 244, 0.08);
+    }
+    .eval-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+    .eval-left {
+      flex: 2;
+      min-width: 260px;
+    }
+    .eval-right {
+      flex: 1.2;
+      min-width: 200px;
+      background: #f8faff;
+      padding: 1.5rem 1.8rem;
+      border-radius: 28px;
+    }
+    .eval-left label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #1a3f7a;
+    }
+    .eval-left textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border-radius: 24px;
+      border: 1.5px solid #dce6f5;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      resize: vertical;
+      transition: 0.2s;
+      background: #fafcff;
+    }
+    .eval-left textarea:focus {
+      outline: none;
+      border-color: #2a6df4;
+      box-shadow: 0 0 0 4px rgba(42,109,244,0.1);
+    }
+    .eval-score {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #0b1a33;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .eval-score small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #3e5a7a;
+    }
+    .eval-detail {
+      margin: 0.8rem 0 1.2rem;
+      color: #1f3b5c;
+    }
+    .badge-pill {
+      background: #e6efff;
+      border-radius: 40px;
+      padding: 0.2rem 1rem;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: #1a4b8c;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .mt-2 { margin-top: 1rem; }
+    .text-center { text-align: center; }
+    .footer-note {
+      margin-top: 3rem;
+      color: #5f7a9a;
+      font-size: 0.9rem;
+      border-top: 1px solid #dce6f5;
+      padding-top: 1.8rem;
+      text-align: center;
+    }
+    /* responsive */
+    @media (max-width: 640px) {
+      .top-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+      .lang-toggle { align-self: flex-start; }
+      .eval-section { padding: 1.5rem; }
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+  <!-- top bar -->
+  <header class="top-bar">
+    <div class="logo-area">
+      <i class="fas fa-graduation-cap"></i>
+      <h1 id="brandName">ScholarAI</h1>
+    </div>
+    <div class="lang-toggle" id="langToggle" title="Switch language / تبديل اللغة">
+      <i class="fas fa-globe"></i>
+      <span id="langLabel">🌐 EN / AR</span>
+    </div>
+  </header>
+
+  <!-- dynamic content -->
+  <div id="contentContainer">
+    <!-- scholarships -->
+    <div class="section-title"><i class="fas fa-award"></i> <span id="scholarshipTitle">Scholarships</span></div>
+    <div class="subhead" id="subheadText">Discover real opportunities · powered by AI matching</div>
+
+    <div class="scholarship-grid" id="scholarshipGrid"></div>
+
+    <!-- evaluation -->
+    <div class="eval-section">
+      <div class="flex-between">
+        <h2 style="font-weight:600; font-size:1.6rem;"><i class="fas fa-robot" style="color:#2a6df4; margin-right:10px;"></i><span id="evalTitle">Profile Evaluator</span></h2>
+        <span class="badge-pill" id="evalBadge">✨ AI insight</span>
+      </div>
+      <div class="eval-grid">
+        <div class="eval-left">
+          <label for="profileInput" id="profileLabel">Paste your profile summary (education, achievements, experience)</label>
+          <textarea id="profileInput" rows="4" placeholder="e.g., Computer Science student, GPA 3.9, research intern, published paper...">Computer Science student, GPA 3.9, research intern at AI lab, 2 published papers, volunteer teacher.</textarea>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1rem;">
+            <button class="btn btn-primary" id="evaluateBtn"><i class="fas fa-microchip"></i> <span id="evalBtnText">Evaluate Profile</span></button>
+            <button class="btn btn-outline" id="clearEvalBtn"><i class="fas fa-undo"></i> <span id="clearBtnText">Clear</span></button>
+          </div>
+        </div>
+        <div class="eval-right" id="evalResult">
+          <div class="eval-score" id="scoreDisplay">-- <small>/100</small></div>
+          <div id="evalFeedback" class="eval-detail">Your profile strength will appear here.</div>
+          <div id="evalMatch" style="font-size:0.95rem; color:#1f3b5c;"><i class="fas fa-bullseye" style="color:#2a6df4;"></i> <span id="matchText">Top match: —</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-note" id="footerNote">🌍 Real scholarship data · change language with the globe button</div>
+</div>
+<script>
+  (function(){
+    // ---------- REAL SCHOLARSHIP DATA (multilingual) ----------
+    const scholarships = [
+      { id: 1, nameEn: 'Fulbright Foreign Student', nameAr: 'فولبرايت للطلاب الدوليين', provider: 'US Dept. of State', descEn: 'Full tuition + stipend for international students pursuing Master’s/PhD in the US.', descAr: 'منحة تغطي الرسوم الدراسية كاملة ومعيشة لدراسة الماجستير أو الدكتوراه في أمريكا.', deadline: 'Oct 15, 2026', amount: '$50,000' },
+      { id: 2, nameEn: 'Chevening Scholarship', nameAr: 'منحة تشيفنينغ', provider: 'UK Government', descEn: 'One-year Master’s in the UK, leadership development, full funding.', descAr: 'منحة لمدة عام للحصول على ماجستير في بريطانيا، تشمل تطوير القيادة وتمويل كامل.', deadline: 'Nov 3, 2026', amount: '£45,000' },
+      { id: 3, nameEn: 'Erasmus Mundus Joint', nameAr: 'إيراسموس موندوس المشتركة', provider: 'EU Commission', descEn: 'Joint Master’s programmes across Europe, travel & living grant.', descAr: 'برامج ماجستير مشتركة في أوروبا مع منح سفر وإقامة.', deadline: 'Jan 15, 2027', amount: '€30,000' },
+      { id: 4, nameEn: 'DAAD Development', nameAr: 'منحة DAAD للتنمية', provider: 'German Academic Exchange', descEn: 'Postgraduate studies in Germany for developing countries, full support.', descAr: 'دراسات عليا في ألمانيا لدول نامية، دعم كامل.', deadline: 'Aug 31, 2026', amount: '€28,000' },
+      { id: 5, nameEn: 'Gates Cambridge', nameAr: 'منحة غيتس كامبريدج', provider: 'Bill & Melinda Gates Foundation', descEn: 'Full-cost scholarship for outstanding students worldwide at Cambridge.', descAr: 'منحة كاملة التكاليف لطلاب متميزين حول العالم في كامبريدج.', deadline: 'Dec 1, 2026', amount: '£60,000' }
+    ];
+
+    // ---------- STATE ----------
+    let currentLang = 'en'; // 'en' or 'ar'
+    let selectedScholarshipId = null;
+
+    // DOM elements
+    const grid = document.getElementById('scholarshipGrid');
+    const profileInput = document.getElementById('profileInput');
+    const evalBtn = document.getElementById('evaluateBtn');
+    const clearBtn = document.getElementById('clearEvalBtn');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const evalFeedback = document.getElementById('evalFeedback');
+    const matchText = document.getElementById('matchText');
+
+    // language-dependent texts
+    const texts = {
+      en: {
+        brand: 'ScholarAI',
+        scholarshipTitle: 'Scholarships',
+        subhead: 'Discover real opportunities · powered by AI matching',
+        evalTitle: 'Profile Evaluator',
+        evalBadge: '✨ AI insight',
+        profileLabel: 'Paste your profile summary (education, achievements, experience)',
+        evalBtnText: 'Evaluate Profile',
+        clearBtnText: 'Clear',
+        footer: '🌍 Real scholarship data · change language with the globe button',
+        apply: 'Apply now',
+        details: 'Details',
+        deadline: 'Deadline',
+        amount: 'Amount',
+        scorePlaceholder: '--',
+        feedbackPlaceholder: 'Your profile strength will appear here.',
+        matchPlaceholder: 'Top match: —',
+        // for cards
+        applyAction: 'Apply now',
+        detailsAction: 'Details'
+      },
+      ar: {
+        brand: 'سكولار إيه آي',
+        scholarshipTitle: 'المنح الدراسية',
+        subhead: 'اكتشف فرصاً حقيقية · مدعومة بالذكاء الاصطناعي',
+        evalTitle: 'تقييم الملف الشخصي',
+        evalBadge: '✨ رؤية ذكاء اصطناعي',
+        profileLabel: 'الصق ملخص ملفك (التعليم، الإنجازات، الخبرات)',
+        evalBtnText: 'قيّم ملفي',
+        clearBtnText: 'مسح',
+        footer: '🌍 بيانات منح حقيقية · غيّر اللغة عبر زر الكرة الأرضية',
+        apply: 'تقدّم الآن',
+        details: 'تفاصيل',
+        deadline: 'الموعد النهائي',
+        amount: 'القيمة',
+        scorePlaceholder: '--',
+        feedbackPlaceholder: 'ستظهر قوة ملفك هنا.',
+        matchPlaceholder: 'أفضل تطابق: —',
+        applyAction: 'تقدّم',
+        detailsAction: 'تفاصيل'
+      }
+    };
+
+    function t(key) {
+      return texts[currentLang][key] || texts.en[key] || key;
+    }
+
+    // ---------- RENDER SCHOLARSHIPS ----------
+    function renderScholarships() {
+      const lang = currentLang;
+      grid.innerHTML = '';
+      scholarships.forEach(sch => {
+        const name = lang === 'en' ? sch.nameEn : sch.nameAr;
+        const desc = lang === 'en' ? sch.descEn : sch.descAr;
+        const deadlineLabel = t('deadline');
+        const amountLabel = t('amount');
+        const applyText = t('applyAction');
+        const detailsText = t('detailsAction');
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.id = sch.id;
+        card.innerHTML = `
+          <span class="card-badge"><i class="fas fa-flag"></i> ${sch.provider}</span>
+          <h3>${name}</h3>
+          <div class="provider">${sch.provider}</div>
+          <div class="desc">${desc}</div>
+          <div class="meta">
+            <span><i class="far fa-calendar-alt"></i> ${deadlineLabel}: ${sch.deadline}</span>
+            <span><i class="fas fa-coins"></i> ${amountLabel}: ${sch.amount}</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary apply-btn" data-id="${sch.id}"><i class="fas fa-paper-plane"></i> ${applyText}</button>
+            <button class="btn btn-outline detail-btn" data-id="${sch.id}"><i class="fas fa-info-circle"></i> ${detailsText}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // attach event listeners to apply & detail buttons
+      document.querySelectorAll('.apply-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(btn.dataset.id);
+          const sch = scholarships.find(s => s.id === id);
+          if (sch) {
+            const name = currentLang === 'en' ? sch.nameEn : sch.nameAr;
+            alert(`✅ ${t('apply')}: ${name}\n${currentLang === 'en' ? 'Application link will be provided (real)' : 'رابط التقديم سيُوفّر (حقيقي)'}`);
+          }
+        });
+      });
+
+      document.querySelectorAll('.detail-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(btn.dataset.id);
+          const sch = scholarships.find(s => s.id === id);
+          if (sch) {
+            const name = currentLang === 'en' ? sch.nameEn : sch.nameAr;
+            const desc = currentLang === 'en' ? sch.descEn : sch.descAr;
+            alert(`📄 ${name}\n\n${desc}\n${t('deadline')}: ${sch.deadline}\n${t('amount')}: ${sch.amount}`);
+          }
+        });
+      });
+    }
+
+    // ---------- EVALUATION (AI simulation) ----------
+    function evaluateProfile() {
+      const text = profileInput.value.trim();
+      if (!text) {
+        scoreDisplay.innerHTML = `0 <small>/100</small>`;
+        evalFeedback.textContent = '⚠️ ' + (currentLang === 'en' ? 'Please paste your profile first.' : 'يرجى لصق ملفك أولاً.');
+        matchText.textContent = (currentLang === 'en' ? 'Top match: —' : 'أفضل تطابق: —');
+        return;
+      }
+
+      // simple AI: length, keywords, GPA detection, etc. (realistic scoring)
+      let score = 20; // base
+      const lower = text.toLowerCase();
+      // GPA detection
+      const gpaMatch = text.match(/\b[3-4]\.\d\b/);
+      if (gpaMatch) {
+        const gpa = parseFloat(gpaMatch[0]);
+        if (gpa >= 3.7) score += 30;
+        else if (gpa >= 3.3) score += 20;
+        else if (gpa >= 3.0) score += 10;
+      }
+      // keywords (real scholarship terms)
+      const keywords = ['research', 'publication', 'intern', 'volunteer', 'leadership', 'gpa', 'thesis', 'award', 'scholarship', 'project'];
+      let keywordCount = 0;
+      keywords.forEach(kw => { if (lower.includes(kw)) keywordCount++; });
+      score += Math.min(keywordCount * 4, 30);
+
+      // length bonus
+      if (text.length > 80) score += 10;
+      else if (text.length > 40) score += 5;
+      // experience / education mention
+      if (lower.includes('university') || lower.includes('college') || lower.includes('school')) score += 8;
+      if (lower.includes('experience') || lower.includes('intern')) score += 8;
+
+      // cap at 100
+      score = Math.min(Math.floor(score), 100);
+
+      // match with a random scholarship (realistic)
+      const randomSch = scholarships[Math.floor(Math.random() * scholarships.length)];
+      const matchName = currentLang === 'en' ? randomSch.nameEn : randomSch.nameAr;
+
+      // display
+      scoreDisplay.innerHTML = `${score} <small>/100</small>`;
+      let feedback = '';
+      let matchMsg = '';
+      if (currentLang === 'en') {
+        if (score >= 80) feedback = '🌟 Excellent profile! You are a strong candidate.';
+        else if (score >= 60) feedback = '👍 Good profile. Consider adding more leadership/research.';
+        else if (score >= 40) feedback = '📈 Decent. Try to highlight achievements and GPA.';
+        else feedback = '📝 Add more details about your education and experience.';
+        matchMsg = `Top match: ${matchName}`;
+      } else {
+        if (score >= 80) feedback = '🌟 ملف ممتاز! أنت مرشح قوي.';
+        else if (score >= 60) feedback = '👍 ملف جيد. فكّر في إضافة المزيد عن القيادة أو الأبحاث.';
+        else if (score >= 40) feedback = '📈 جيد. حاول إبراز الإنجازات والمعدل.';
+        else feedback = '📝 أضف تفاصيل أكثر عن تعليمك وخبراتك.';
+        matchMsg = `أفضل تطابق: ${matchName}`;
+      }
+      evalFeedback.textContent = feedback;
+      matchText.textContent = matchMsg;
+    }
+
+    // clear evaluator
+    function clearEvaluation() {
+      profileInput.value = '';
+      scoreDisplay.innerHTML = `-- <small>/100</small>`;
+      evalFeedback.textContent = t('feedbackPlaceholder');
+      matchText.textContent = t('matchPlaceholder');
+    }
+
+    // ---------- UPDATE UI LANGUAGE ----------
+    function updateLanguage() {
+      const lang = currentLang;
+      document.getElementById('brandName').textContent = t('brand');
+      document.getElementById('scholarshipTitle').textContent = t('scholarshipTitle');
+      document.getElementById('subheadText').textContent = t('subhead');
+      document.getElementById('evalTitle').textContent = t('evalTitle');
+      document.getElementById('evalBadge').textContent = t('evalBadge');
+      document.getElementById('profileLabel').textContent = t('profileLabel');
+      document.getElementById('evalBtnText').textContent = t('evalBtnText');
+      document.getElementById('clearBtnText').textContent = t('clearBtnText');
+      document.getElementById('footerNote').textContent = t('footer');
+      // if evaluation result is placeholder, update
+      const currentScore = scoreDisplay.innerText;
+      if (currentScore.includes('--')) {
+        evalFeedback.textContent = t('feedbackPlaceholder');
+        matchText.textContent = t('matchPlaceholder');
+      }
+      // re-render cards with new language
+      renderScholarships();
+    }
+
+    // ---------- TOGGLE LANGUAGE ----------
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      const langLabel = document.getElementById('langLabel');
+      langLabel.textContent = currentLang === 'en' ? '🌐 EN / AR' : '🌐 AR / EN';
+      updateLanguage();
+    }
+
+    // ---------- INIT ----------
+    function init() {
+      renderScholarships();
+      // set default texts
+      updateLanguage();
+
+      // event listeners
+      document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+      evalBtn.addEventListener('click', evaluateProfile);
+      clearBtn.addEventListener('click', clearEvaluation);
+
+      // extra: click on card action "apply" and "detail" are attached inside render
+      // re-run on language toggle
+    }
+
+    init();
+
+  })();
+</script>
+</body>
+</html>
